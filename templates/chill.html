@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Chill Mode</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>😌 Chill Mode Dashboard</h1>
+
+<p>Budget only considers:</p>
+
+<ul>
+<li>Food</li>
+<li>Entertainment</li>
+</ul>
+
+<div class="stats">
+
+<p>Daily Budget: ₹{{daily_budget}}</p>
+
+<p>Recommended Spending: ₹{{recommended}}</p>
+
+<p>Balance: ₹{{balance}}</p>
+
+</div>
+
+<h2>Daily Spending (Chill Mode)</h2>
+
+<table>
+
+<tr>
+<th>Date</th>
+<th>Spent</th>
+<th>Status</th>
+</tr>
+
+{% for c in chill_expenses %}
+
+<tr>
+
+<td>{{c[0]}}</td>
+
+<td>₹{{c[1]}}</td>
+
+<td>
+
+{% if c[1] > daily_budget %}
+
+<span class="red">Overspent ₹{{c[1]-daily_budget}}</span>
+
+{% else %}
+
+<span class="green">Saved ₹{{daily_budget-c[1]}}</span>
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="/">
+<button>Back to Normal Mode</button>
+</a>
+
+</div>
+
+</body>
+
+</html>
